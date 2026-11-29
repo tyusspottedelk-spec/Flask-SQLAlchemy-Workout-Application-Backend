@@ -47,6 +47,8 @@ Workout creation accepts `date` (`YYYY-MM-DD`), `duration_minutes`, and optional
 `notes`. Exercise creation accepts `name`, `category`, and `equipment_needed`.
 The add-exercise endpoint accepts optional `reps`, `sets`, and
 `duration_seconds`; `reps` and `sets` must be supplied together.
+The API intentionally has no update operations or endpoint to remove an
+exercise from a workout.
 
 Example requests:
 
