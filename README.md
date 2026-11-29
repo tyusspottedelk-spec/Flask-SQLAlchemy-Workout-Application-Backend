@@ -48,6 +48,22 @@ Workout creation accepts `date` (`YYYY-MM-DD`), `duration_minutes`, and optional
 The add-exercise endpoint accepts optional `reps`, `sets`, and
 `duration_seconds`; `reps` and `sets` must be supplied together.
 
+Example requests:
+
+```bash
+curl -X POST http://localhost:5555/workouts \
+  -H 'Content-Type: application/json' \
+  -d '{"date":"2026-03-04","duration_minutes":45,"notes":"Strength session"}'
+
+curl -X POST http://localhost:5555/exercises \
+  -H 'Content-Type: application/json' \
+  -d '{"name":"Squat","category":"Strength","equipment_needed":false}'
+
+curl -X POST http://localhost:5555/workouts/1/exercises/1/workout_exercises \
+  -H 'Content-Type: application/json' \
+  -d '{"reps":10,"sets":3}'
+```
+
 Run tests with:
 
 ```bash
