@@ -1,0 +1,55 @@
+# Workout API
+
+A Flask API for managing exercises, workouts, and the exercise prescriptions
+attached to each workout.
+
+## Setup
+
+Install dependencies with Pipenv:
+
+```bash
+pipenv install --dev
+```
+
+Apply the database migrations:
+
+```bash
+pipenv run flask --app server.app db upgrade
+```
+
+Load the example data (rerunning the seed resets workout data):
+
+```bash
+pipenv run python -m server.seed
+```
+
+Run the API on port 5555:
+
+```bash
+pipenv run flask --app server.app run --port 5555
+```
+
+## Endpoints
+
+| Method | Path | Purpose |
+| --- | --- | --- |
+| GET | `/workouts` | List workouts |
+| GET | `/workouts/<workout_id>` | View a workout and its exercise prescriptions |
+| POST | `/workouts` | Create a workout |
+| DELETE | `/workouts/<workout_id>` | Delete a workout and its prescriptions |
+| GET | `/exercises` | List exercises |
+| GET | `/exercises/<exercise_id>` | View an exercise |
+| POST | `/exercises` | Create an exercise |
+| DELETE | `/exercises/<exercise_id>` | Delete an exercise and its prescriptions |
+| POST | `/workouts/<workout_id>/exercises/<exercise_id>/workout_exercises` | Add an exercise to a workout |
+
+Workout creation accepts `date` (`YYYY-MM-DD`), `duration_minutes`, and optional
+`notes`. Exercise creation accepts `name`, `category`, and `equipment_needed`.
+The add-exercise endpoint accepts optional `reps`, `sets`, and
+`duration_seconds`; `reps` and `sets` must be supplied together.
+
+Run tests with:
+
+```bash
+pipenv run pytest
+```
